@@ -1,0 +1,175 @@
+﻿@model List<WebApplication1.ViewModels.OrderViewModel>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Tomorrow', sans-serif;
+    }
+
+    .container {
+        max-width: 1200px;
+    }
+
+    h2 {
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .order-card {
+        border: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+
+    .order-header {
+        background-color: #f5f5f5;
+        padding: 15px;
+        border-bottom: none;
+        font-weight: bold;
+    }
+
+    .order-body {
+        padding: 20px;
+    }
+
+    .table {
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .table th {
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    .img-thumbnail {
+        width: 150px;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .progress {
+        height: 20px;
+        background-color: #e9ecef;
+    }
+
+    .progress-bar {
+        font-size: 12px;
+        line-height: 20px;
+    }
+
+    .progress-bar-canceled {
+        background-color: #dc3545;
+    }
+
+    
+    .order-canceled {
+        opacity: 0.5;
+    }
+</style>
+
+<div class="container my-5">
+    <h2>Danh sách đơn hàng của bạn</h2>
+
+    @if (Model != null && Model.Any())
+    {
+            var sortedOrders = Model.OrderBy(o => o.OrderStatus == "Đã hủy").ToList();
+        @foreach (var order in sortedOrders)
+        {
+            <div class="card order-card @(order.OrderStatus == "Đã hủy" ? "order-canceled" : "")">
+                <div class="order-header d-flex justify-content-between align-items-center">
+                    <div>
+                        Đơn hàng #@order.OrderId - Ngày đặt hàng: @order.OrderDate.ToString("dd/MM/yyyy")
+                    </div>
+                    <span class="badge-status">@order.OrderStatus</span>
+                </div>
+                <div class="order-body">
+                    <table class="table table-borderless align-middle">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Hình ảnh</th>
+                                <th>Số lượng</th>
+                                <th>Đơn giá</th>
+                                <th>Tổng cộng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var detail in order.OrderDetails)
+                            {
+                                <tr>
+                                    <td class="align-middle">@detail.ProductName</td>
+                                    <td class="align-middle">
+                                        <img src="/Images/@detail.ImageUrl" alt="@detail.ProductName" class="img-thumbnail">
+                                    </td>
+                                    <td class="align-middle">@detail.Quantity</td>
+                                    <td class="align-middle">@String.Format("{0:N0}₫", detail.Price)</td>
+                                    <td class="align-middle">@String.Format("{0:N0}₫", detail.Total)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="total-box mt-4">
+                        <p><strong>Phương thức vận chuyển:</strong> @order.ShippingMethod</p>
+                        <p><strong>Phí vận chuyển:</strong> @String.Format("{0:N0}₫", order.ShippingCost)</p>
+                        <p class="text-end">
+                            <strong>Tổng tiền đơn hàng (đã bao gồm phí vận chuyển): @String.Format("{0:N0}₫", order.TotalAmount)</strong>
+                        </p>
+                    </div>
+
+                    
+                    <div class="progress mt-3">
+                        @{
+                            int progressPercentage = 0;
+                            string progressClass = "bg-info";
+                            switch (order.OrderStatus)
+                            {
+                                case "Chờ xác nhận":
+                                    progressPercentage = 25;
+                                    break;
+                                case "Đang giao":
+                                    progressPercentage = 50;
+                                    break;
+                                case "Hoàn tất":
+                                    progressPercentage = 100;
+                                    break;
+                                case "Đã hủy":
+                                    progressPercentage = 100;
+                                    progressClass = "progress-bar-canceled"; 
+                                    break;
+                            }
+                        }
+                        <div class="progress-bar @progressClass" role="progressbar" style="width: @progressPercentage%;" aria-valuenow="@progressPercentage" aria-valuemin="0" aria-valuemax="100">
+                            @order.OrderStatus
+                        </div>
+                    </div>
+
+                    
+                    @if (order.OrderStatus == "Chờ xác nhận")
+                    {
+                        <div class="text-end mt-3">
+                            <form asp-action="CancelOrder" asp-controller="Orders" method="post">
+                                <input type="hidden" name="orderId" value="@order.OrderId" />
+                                <button type="submit" class="btn btn-danger">Hủy đơn hàng</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">
+            Bạn chưa có đơn hàng nào.
+        </div>
+        
+    }
+</div>
+
+

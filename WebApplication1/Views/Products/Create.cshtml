@@ -1,0 +1,105 @@
+﻿@model WebApplication1.Models.Product
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<h1 class="display-4 text-center mb-4">Thêm sản phẩm</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data" class="form-container p-4 shadow-sm">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- Product Name -->
+            <div class="form-group mb-3">
+                <label asp-for="ProductName" class="form-label text-uppercase">Tên sản phẩm</label>
+                <input asp-for="ProductName" class="form-control border-dark " placeholder="Nhập tên sản phẩm" />
+                <span asp-validation-for="ProductName" class="text-danger"></span>
+            </div>
+
+            <!-- Price -->
+            <div class="form-group mb-3">
+                <label asp-for="Price" class="form-label text-uppercase">Giá</label>
+                <input asp-for="Price" class="form-control border-dark " placeholder="Nhập giá" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label text-uppercase">Mô tả</label>
+                <textarea asp-for="Description" class="form-control border-dark " rows="4" placeholder="Nhập mô tả"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group custom-file mb-3">
+                <label asp-for="Image" class="form-label text-uppercase">Tải hình ảnh lên</label>
+                <input asp-for="Image" type="file" class="form-control border-dark " />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group mb-3">
+                <label asp-for="Category" class="form-label text-uppercase">Danh mục sản phẩm</label>
+                <input asp-for="Category" class="form-control border-dark" placeholder="Nhập danh mục" />
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <!-- Collection -->
+            <div class="form-group mb-3">
+                <label asp-for="Collection" class="form-label text-uppercase">Bộ sưu tập</label>
+                <input asp-for="Collection" class="form-control border-dark " placeholder="Nhập bộ sưu tập" />
+                <span asp-validation-for="Collection" class="text-danger"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group text-center">
+                <input type="submit" value="Thêm" class="btn btn-dark btn-lg  shadow" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <a asp-action="Index" class="btn btn-outline-dark " style="border:none;">Trở lại danh sách sản phẩm</a>
+</div>
+
+<style>
+    .form-container {
+        background-color: #f5f5f5;
+        border-radius: 20px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #333;
+    }
+
+    
+    .btn-dark {
+        background-color: #000;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+    }
+
+        .btn-dark:hover {
+            background-color: #333;
+        }
+
+    .btn-outline-dark {
+        border: 2px solid #000;
+        color: #000;
+        padding: 10px 20px;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+    }
+
+        .btn-outline-dark:hover {
+            background-color: #000;
+            color: #fff;
+        }
+</style>

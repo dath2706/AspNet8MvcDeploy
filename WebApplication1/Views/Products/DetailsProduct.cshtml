@@ -1,0 +1,74 @@
+﻿@model WebApplication1.Models.Product
+@{
+    ViewData["Title"] = Model.ProductName; 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+    <style>
+        body {
+            font-family: 'Tomorrow', sans-serif;
+        }
+        .size-hover a{
+            text-decoration:none;
+            color:black;
+            font-size:25px;
+        }
+    </style>
+
+
+    <div class=" container my-5 ">
+        <div class="row ">
+            <div class="col-md-3">
+                <h2>Áo Thun Ngắn Tay Unisex</h2>
+                <p>• Áo cơ màu xám được làm bằng chất liệu cotton 2 chiều.</p>
+                <p>• Typo, hình ảnh mặt trước và sau được in.</p>
+                <p>• Tag áo được in ở phần bên phải góc dưới áo.</p>
+                <p>• Chất liệu: Cotton</p>
+                <p class="note">Lưu ý: Màu sắc sản phẩm có thể khác trên ảnh do điều kiện ánh sáng khi chụp.</p>
+                <p class="fw-bold">Vận chuyển từ 2-3 ngày.<br>Thiết kế và sản xuất bởi TIME STUDIO.</p>
+            </div>
+
+            <!-- Hình ảnh sản phẩm -->
+            <div class="col-md-6 d-flex justify-content-center" >
+                <div  style="background-color:#ECEBE7;height:90%">
+                    <img src="/Images/@Model.Image" class="p-5" alt="@Model.ProductName">
+                </div>
+            </div>
+        <div class="col-md-3">
+                <h2 class="fw-bold">@Model.ProductName</h2>
+                <p>freetime / season#1</p>
+            <p class="fs-3 fw-bold">@String.Format("{0:C0}", Model.Price).Replace("$", "").Trim()₫</p>
+
+                <!-- Tùy chọn size -->
+                <div class="row mb-3 size-hover">
+                    <div class="col-md-3 size me-2 "><a href="#" class=" fw-bolder ">S</a></div>
+                    <div class="col-md-3 size me-2 "><a href="#" class=" fw-bolder ">M</a></div>
+                    <div class="col-md-3 size me-2 "><a href="#" class=" fw-bolder ">L</a></div>
+                    
+                </div>
+
+                <!-- Nút thêm vào giỏ và mua ngay -->
+                <div class="row">
+                    <div class="col-12 ">
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="productId" value="@Model.ProductId" />
+                            <input type="hidden" name="quantity" value="1" />
+                            <button type="submit" class="btn btn-secondary w-100" style="border-radius:unset;">Thêm giỏ hàng</button>
+                        </form>
+                    </div>
+                    <div class="col-12 mt-3 w-100">
+                        <button class="btn btn-secondary w-100" style="border-radius:unset;">MUA NGAY</button>
+                    </div>
+                </div>
+
+                <!-- Bảng size -->
+                <div class="size-chart mt-3">
+                    <img src="~/imglogin/SIZE AO OVESIZE 1.png" alt="Size ao oversize" class="img-fluid" />
+                </div>
+                </div>
+            
+        </div>
+
+        
+        
+    </div>
+

@@ -1,0 +1,146 @@
+﻿@model WebApplication1.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Thanh Toán";
+}
+<style>
+    .checkout-container {
+        max-width: 1200px;
+        margin: auto;
+        padding-top: 50px;
+    }
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+    .order-summary {
+        background-color: #f8f8f8;
+        padding: 20px;
+        border: 1px solid #ddd;
+    }
+    .order-summary img {
+        width: 60px;
+    }
+</style>
+@if (Model.CartItems.Any())
+{
+    <div class="container my-5">
+        <div class="row">
+          
+            <div class="col-lg-8">
+                <h3>TIME STUDIO</h3>
+                <p>Thông tin giao hàng</p>
+
+            
+                <form asp-action="ConfirmOrder" asp-controller="Orders" method="post" id="checkoutForm">
+                    <div class="form-group">
+                        <label for="Name">Họ và tên</label>
+                        <input type="text" class="form-control" id="Name" name="Name" required value="@Model.Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="Phone">Số điện thoại</label>
+                        <input type="text" class="form-control" id="Phone" name="Phone" required value="@Model.Phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="Address">Địa chỉ</label>
+                        <input type="text" class="form-control" id="Address" name="Address" required value="@Model.Address">
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="PaymentMethod">Phương thức thanh toán</label>
+                            <select id="PaymentMethod" name="PaymentMethod" required>
+                                <option value="Thanh toán khi nhận hàng">Thanh toán khi nhận hàng</option>
+                                <option value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="ShippingMethod">Phương thức vận chuyển:</label>
+                            <select id="ShippingMethod" name="ShippingMethod" required>
+                                <option value="">Chọn phương thức</option>
+                                <option value="Giao hàng tiết kiệm">Giao hàng tiết kiệm</option>
+                                <option value="Giao hàng nhanh">Giao hàng nhanh</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Hoàn tất đơn hàng</button>
+                </form>
+            </div>
+
+         
+            <div class="col-lg-4">
+                <div class="order-summary">
+                    <h5>Đơn hàng của bạn</h5>
+                    <hr>
+                    @foreach (var item in Model.CartItems)
+                    {
+                        var totalPrice = item.Product.Price * item.Quantity;
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="@Url.Content("~/Images/" + item.Product.Image)" alt="@item.Product.ProductName" class="img-fluid">
+                                <div class="ms-3">
+                                    <h6>@item.Product.ProductName</h6>
+                                    <p class="text-muted">TAN / S</p>
+                                </div>
+                            </div>
+                            <p>@String.Format("{0:C0}", totalPrice).Replace("$", "").Trim()₫</p>
+                        </div>
+                        <hr>
+                    }
+                    <p class="mt-3">Chương trình khách hàng thân thiết</p>
+                    <div class="d-flex justify-content-between">
+                        <p>Tạm tính</p>
+                        <p>@Model.TotalAmount.ToString("C0", new System.Globalization.CultureInfo("vi-VN"))</p>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <p>Phí vận chuyển</p>
+                        <p id="shippingCost">0</p>
+                    </div>
+
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <strong>Tổng cộng</strong>
+                        <strong id="totalAmount">@Model.TotalAmount.ToString("C0", new System.Globalization.CultureInfo("vi-VN"))</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to update shipping cost and total amount
+        const shippingMethodSelect = document.getElementById('ShippingMethod');
+        const shippingCostDisplay = document.getElementById('shippingCost');
+        const totalAmountDisplay = document.getElementById('totalAmount');
+        const totalAmountBase = @Model.TotalAmount; // Get base total amount from the model
+
+        shippingMethodSelect.addEventListener('change', function () {
+            let shippingCost = 0;
+
+            if (this.value === 'Giao hàng tiết kiệm') {
+                shippingCost = 20000; 
+            } else if (this.value === 'Giao hàng nhanh') {
+                shippingCost = 35000; 
+            }
+
+            
+            shippingCostDisplay.innerText = shippingCost.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+
+            
+            const totalWithShipping = totalAmountBase + shippingCost;
+            totalAmountDisplay.innerText = totalWithShipping.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+        });
+    </script>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        Giỏ hàng của bạn trống.
+    </div>
+}

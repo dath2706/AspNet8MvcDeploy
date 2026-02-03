@@ -1,0 +1,101 @@
+﻿@model WebApplication1.Models.Product
+@using System.Globalization
+@{
+    ViewData["Title"] = "Product Details";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="card shadow-sm p-4">
+        <div class="row g-4">
+         
+            <div class="col-md-5 text-center">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Url.Content("~/Images/" + Model.Image)" alt="@Model.ProductName" class="img-fluid rounded" style="max-height: 400px; object-fit: cover;" />
+                }
+                else
+                {
+                    <img src="https://via.placeholder.com/400" alt="No Image Available" class="img-fluid rounded" />
+                }
+            </div>
+
+            @* thông tin sản phẩm *@
+            <div class="col-md-7">
+                <h1 class="display-5">@Model.ProductName</h1>
+                <hr class="my-3" />
+
+               @*  giá *@
+                <h4 class="text-primary fw-bold">@String.Format(new CultureInfo("vi-VN"), "{0:C0}", Model.Price)</h4>
+
+
+                @* mô tả *@
+                <div class="mt-4">
+                    <h5 class="fw-bold">Mô tả:</h5>
+                    <p>@Model.Description</p>
+                </div>
+
+                @* danh mục *@
+                <div class="mt-4">
+                    <h5 class="fw-bold">Danh mục:</h5>
+                    <span class="badge bg-secondary">@Model.Category</span>
+                </div>
+
+                @* bộ sưu tập *@
+                <div class="mt-4">
+                    <h5 class="fw-bold">Bộ sưu tập:</h5>
+                    <span class="badge bg-info">@Model.Collection</span>
+                </div>
+
+                 @* ngày tạo *@ 
+                <div class="mt-4">
+                    <h5 class="fw-bold">Ngày tạo:</h5>
+                    <p>@Model.CreatedAt.ToString("MMMM dd, yyyy")</p>
+                </div>
+
+               @* thao tác *@
+                <div class="mt-5">
+                    <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-warning text-white me-2">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.ProductId" class="btn btn-danger">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                    <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                        <i class="fa-solid fa-left-long"></i> Trở về 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<style>
+    body {
+        font-family:'Tomorrow',sans-serif;
+    }
+    .card {
+        border-radius: 15px;
+    }
+
+    .btn {
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    img {
+        border-radius: 10px;
+    }
+
+    h1 {
+        font-weight: bold;
+    }
+
+    hr {
+        border: 1px solid #ddd;
+    }
+</style>

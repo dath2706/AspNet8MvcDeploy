@@ -1,0 +1,101 @@
+﻿@model IEnumerable<WebApplication1.Models.Product>
+
+@{
+    ViewData["Title"] = "Product List";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<h1 class="text-center my-4">Danh sách sản phẩm</h1>
+
+<div class="text-end mb-3">
+    <a asp-action="Create" class="btn btn-primary btn-lg">
+        <i class="fa-solid fa-square-plus"></i> Thêm mới sản phẩm
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Tên sản phẩm</th>
+                <th>Giá </th>
+                <th>Mô tả</th>
+                <th>Hình ảnh</th>
+                <th>Danh mục</th>
+                <th>Ngày tạo</th>
+                <th>Bộ sưu tập</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                    <td>@string.Format("{0:N0} ₫", item.Price)</td>
+
+                    <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.Image))
+                        {
+                            <img src="@Url.Content("~/Images/" + item.Image)" alt="@item.ProductName"  style="width: 75px; height: 75px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <span>Không có hình ảnh</span>
+                        }
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.Category)</td>
+                    <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Collection)</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-warning text-white">
+                                <i class="fa-solid fa-pen-to-square"></i> Sửa
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-sm btn-info text-white">
+                                <i class="fa-solid fa-circle-info"></i> Chi tiết
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger">
+                                <i class="fa-solid fa-delete-left"></i> Xóa
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    body{
+        font-family:'Tomorrow',sans-serif;
+    }
+    .table-responsive {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th, td {
+        vertical-align: middle;
+    }
+
+    .btn {
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+    h1 {
+        font-weight: bold;
+    }
+</style>

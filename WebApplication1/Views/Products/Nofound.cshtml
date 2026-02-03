@@ -1,0 +1,20 @@
+﻿@model IEnumerable<WebApplication1.Models.Product>
+
+<h1>Sản phẩm theo Collection 1</h1>
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">@product.ProductName</h5>
+                    <p class="card-text">Giá: @product.Price</p>
+                    <p class="card-text">Collection: @product.Collection</p>
+                    @* <p class="card-text">Số lượng: @product.Quantity</p> *@
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

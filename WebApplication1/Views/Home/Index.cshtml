@@ -1,0 +1,136 @@
+﻿@model WebApplication1.ViewModels.CollectionViewModel
+
+<style>
+    body {
+        font-family: 'Tomorrow', sans-serif;
+    }
+
+    .hoverbtn {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .card-product:hover .hoverbtn {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+   
+</style>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var promoModal = new bootstrap.Modal(document.getElementById('promoModal'));
+        promoModal.show();
+    });
+</script>
+
+<div class="modal fade" id="promoModal" tabindex="-1" aria-labelledby="promoModalLabel" aria-hidden="true">
+    <div class="  modal-dialog" style="max-width: 70vw; max-height: 70vh;">
+        
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <img src="/BannerHome/banner3.png" class="img-fluid w-100 h-100 position-relative"style="object-fit: cover;">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"style="position :absolute;top:7px;right:7px"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="container-fluid px-0">
+    <img src="/BannerHome/banner4.png" alt="Alternate Text"  class=" img-fluid " style="width:100%;object-fit:cover;"/>
+</div>
+<div class="container my-3">
+<div class="row">
+    <h class="mb-2">Collection1</h>
+</div>
+<div class="row">
+    @foreach (var item in Model.Collection1Products)
+    {
+        <div class="col-md-4 ">
+            <div class="product-wrapper flex-column m-0 p-0">
+                <div class="card-body p-0 d-flex justify-content-center align-items-center flex-column card-product mt-3 " style="background-color: #ECEBE7; border-radius:10px; height:480px; position:relative">
+                    <img src="@Url.Content("~/Images/" + item.Image)" class="img-fluid p-sm-1" alt="@item.ProductName">
+
+                   
+                    <div class="row w-100 justify-content-center align-items-end mt-3 hoverbtn ">
+                        <div class="col-6">
+                                <button class="btn btn-outline-secondary w-100 p-0 py-1 h-100"
+                                        onclick="location.href='@Url.Action("DetailsProduct", "Products", new { id = item.ProductId })'">
+                                    Mua ngay
+                                </button>
+
+                        </div>
+                        <div class="col-6">
+                                <form asp-controller="Cart" asp-action="AddToCart" method="post"  id="addToCartForm">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-outline-secondary w-100 p-0 py-1 h-100 add-to-cart-btn">Thêm giỏ hàng</button>
+                                </form>
+                        </div>
+                    </div>
+                </div>
+
+              
+                <div class="text-center" style="color: #565151;">
+                    <p class="fw-bold m-0 mt-3" style="font-size: 20px;">@item.ProductName</p>
+                        <p style="font-size: 24px;">@String.Format("{0:C0}", item.Price).Replace("$", "").Trim()₫</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+</div>
+
+<div class="container-fluid">
+    <img src="~/imgqc/quangcao.png" alt="Alternate Text" class=" img-fluid " style="width:100%;object-fit:cover;" />
+</div>
+<div class="container my-3">
+    <div class="row">
+        <h class="mb-2">Collection2</h>
+    </div>
+    <div class="row">
+        @foreach (var item in Model.Collection2Products)
+        {
+            <div class="col-md-4 ">
+                <div class="product-wrapper flex-column m-0 p-0">
+                    <div class="card-body p-0 d-flex justify-content-center align-items-center flex-column card-product mt-3 " style="background-color: #ECEBE7; border-radius:10px; height:480px; position:relative">
+                        <img src="@Url.Content("~/Images/" + item.Image)" class="img-fluid p-sm-1" alt="@item.ProductName">
+
+                       
+                        <div class="row w-100 justify-content-center align-items-end mt-3 hoverbtn ">
+                            <div class="col-6">
+                                <button class="btn btn-outline-secondary w-100 p-0 py-1 h-100"
+                                        onclick="location.href='@Url.Action("DetailsProduct", "Products", new { id = item.ProductId })'">
+                                    Mua ngay
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                    <form asp-controller="Cart" asp-action="AddToCart" method="post"  >
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-outline-secondary w-100 p-0 py-1 h-100 add-to-cart-btn">Thêm giỏ hàng</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                   
+                    <div class="text-center" style="color: #565151;">
+                        <p class="fw-bold m-0 mt-3" style="font-size: 20px;">@item.ProductName</p>
+                        <p style="font-size: 24px;">@String.Format("{0:C0}", item.Price).Replace("$", "").Trim()₫</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+   
+

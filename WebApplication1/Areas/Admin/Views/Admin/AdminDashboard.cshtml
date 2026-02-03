@@ -1,0 +1,128 @@
+﻿@model WebApplication1.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+<style>
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card-metric {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+    }
+
+        .card-metric:hover {
+            transform: translateY(-5px);
+        }
+
+    .card-title {
+        font-size: 1.2rem;
+        color: #6c757d;
+    }
+
+    .metric-value {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    .table-recent-orders {
+        margin-top: 30px;
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .table-recent-orders thead {
+            background-color: #343a40;
+            color: white;
+        }
+
+        .table-recent-orders th, .table-recent-orders td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .table-recent-orders tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+    h2, h3 {
+        font-weight: bold;
+        color: #343a40;
+    }
+
+</style>
+<div class="container mt-5">
+    
+
+  
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card card-metric">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Tổng Đơn Hàng</h5>
+                    <p class="metric-value">@Model.TotalOrders</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-metric">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Tổng Sản Phẩm</h5>
+                    <p class="metric-value">@Model.TotalProducts</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-metric">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Tổng Người Dùng</h5>
+                    <p class="metric-value">@Model.TotalUsers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <h3 class="mt-5">Đơn Hàng Gần Đây</h3>
+    <table class="table table-striped table-recent-orders">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">Mã đơn hàng</th>
+                <th scope="col">Tên khách hàng</th>
+                <th scope="col">Số điện thoại</th>
+                <th scope="col">Ngày đặt hàng</th>
+                <th scope="col">Tình trạng</th>
+                <th scope="col">Tổng tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.RecentOrders)
+            {
+                <tr>
+                    <td>@order.OrderId</td>
+                    <td>@order.CustomerName</td>
+                    <td>@order.CustomerPhone</td>
+                    <td>@order.OrderDate.ToString("dd/MM/yyyy")</td>
+                    <td>@order.OrderStatus</td>
+                    <td>@String.Format("{0:N0} ₫", order.TotalAmount)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+

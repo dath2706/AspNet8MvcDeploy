@@ -1,0 +1,120 @@
+﻿@model IEnumerable<WebApplication1.Models.Cart>
+@using System.Globalization;
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<style>
+    body{
+        font-family:'Tomorrow',sans-serif;
+    }
+    .cart-item img {
+        width: 100px;
+        height: auto;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e5e5e5;
+        padding: 15px 0;
+    }
+
+    .order-summary {
+        border: 1px solid #e5e5e5;
+        padding: 20px;
+        background-color: #f8f8f8;
+    }
+
+    .btn-checkout {
+        width: 100%;
+        background-color: black;
+        color: white;
+        border: none;
+        padding: 10px;
+    }
+
+        .btn-checkout:hover {
+            background-color: #333;
+        }
+</style>
+<div class="container mt-5">
+    <div class="row d-flex ">
+       
+        <div class="col-lg-8 ">
+            <h5>Bạn đang có @Model.Count() sản phẩm trong giỏ hàng</h5>
+            @foreach (var item in Model)
+            {
+                var totalPrice = item.Product.Price * item.Quantity;
+                
+            <div class="cart-item mb-3">
+                <div class="d-flex align-items-center">
+                        <img class="img-fluid" src="@Url.Content("~/Images/" + item.Product.Image)" alt="@item.Product.ProductName">
+                    <div class="ms-3">
+                            <h6>@item.Product.ProductName</h6>
+                            <p class="text-muted">@item.Product.Description</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                   
+                        <form asp-action="UpdateQuantity" method="post" style="border:none;">
+                            <input type="hidden" name="cartId" value="@item.CartId" />
+                            <input type="hidden" name="quantity" value="-1" />
+                            <button class="btn btn-outline-secondary" style="border:none;border-radius:unset;" type="submit">-</button>
+                        </form>
+                        <input  class="form-control" value="@item.Quantity" min="1" style="width: 50px;text-align:center;border-radius:unset;border:none;">
+                        <form asp-action="UpdateQuantity" method="post">
+                            <input type="hidden" name="cartId" value="@item.CartId" />
+                            <input type="hidden" name="quantity" value="1" />
+                            <button class="btn btn-outline-secondary" style="border:none;border-radius:unset;" type="submit">+</button>
+                        </form>
+                </div>
+                    <p class="ms-3 mb-0">@String.Format("{0:C0}",totalPrice).Replace("$", "").Trim()₫</p>
+                    <form asp-action="RemoveFromCart" method="post">
+                        <input type="hidden" name="cartId" value="@item.CartId" />
+                        <button class="btn btn-link text-danger">
+                                <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </form>
+                
+                </div>
+            }
+             
+           
+            <div class="mb-4">
+                <label for="order-note" class="form-label">Ghi chú đơn hàng</label>
+                <textarea id="order-note" class="form-control" rows="3"></textarea>
+            </div>
+
+           
+            <h6>Chính sách Đổi/Trả</h6>
+            <ul class="list-unstyled">
+                <li>Sản phẩm được đổi 1 lần duy nhất, không hỗ trợ trả.</li>
+                <li>Sản phẩm còn đủ tem mác, chưa qua sử dụng.</li>
+                <li>Sản phẩm nguyên giá được đổi trong 30 ngày.</li>
+            </ul>
+        </div>
+
+        
+        @{
+            var totalAmount = Model.Sum(item => item.Product.Price * item.Quantity);
+        }
+        <div class="col-md-4 justify-content-end">
+            <div class="d-flex flex-column">
+                <h3>Thông tin đơn hàng</h3>
+                <hr>
+                <p>Tổng tiền:</p> <span style="float: left;">@String.Format("{0:C0}", totalAmount).Replace("$", "").Trim()₫</span>
+                <hr>
+                <p>Bạn có thể nhập mã giảm giá ở trang thanh toán</p>
+                <form asp-action="Checkout" asp-controller="Orders" method="get">
+                <button class="btn-checkout">Thanh Toán</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

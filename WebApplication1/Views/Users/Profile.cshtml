@@ -1,0 +1,101 @@
+﻿@model WebApplication1.Models.User
+
+<style>
+    body{
+        font-family:'Tomorrow',sans-serif;
+    }
+    .card {
+        border: 1px solid #e1e1e1;
+        border-radius: 15px;
+        overflow: hidden;
+        background-color: #ffffff;
+    }
+
+    .card-header {
+        background-color: #000;
+        color: #fff;
+        border-bottom: none;
+        padding: 1.5rem;
+    }
+
+    .card-footer {
+        background-color: #f8f9fa;
+        border-top: none;
+        padding: 1rem;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    img {
+        border: 5px solid #000;
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+    }
+
+    button, a.btn {
+        background-color: #000;
+        border: none;
+        font-weight: bold;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 30px;
+        text-transform: uppercase;
+    }
+
+        button:hover, a.btn:hover {
+            background-color: #333;
+        }
+
+    .row {
+        margin-top: 20px;
+    }
+
+    .text-muted {
+        font-size: 0.9rem;
+    }
+
+    .info-label {
+        color: #333;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+</style>
+
+<div class="container py-5">
+    <div class="card mx-auto shadow-lg" style="max-width: 600px;">
+        <div class="card-header text-center">
+            <h3 class="mb-0">Thông Tin Cá Nhân</h3>
+        </div>
+        <div class="card-body text-center">
+            
+                <img src="~/Imagesuser/userimgdefault.jpg" class=" mb-3" style="border-radius:15px;border:none;" alt="Avatar">
+            
+            <h4 class="mb-2">@Model.Username</h4>
+            <p class="text-muted">@Model.Email</p>
+        </div>
+        <div class="card-body">
+           
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex align-items-center">
+                        <span class="info-label">Địa chỉ:</span>
+                        <p class="mb-0">@Model.useraddress</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex align-items-center">
+                        <span class="info-label">Số điện thoại:</span>
+                        <p class="mb-0">@Model.userphone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-center">
+            <a class="btn" href="@Url.Action("EditProfile", "Users", new { id = Model.Id })">Chỉnh sửa thông tin</a>
+        </div>
+    </div>
+</div>
